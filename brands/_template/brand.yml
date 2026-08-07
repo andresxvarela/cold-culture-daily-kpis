@@ -1,0 +1,86 @@
+# Plantilla de configuración de marca.
+#
+# Para añadir una marca al grupo:
+#   1. cp -r brands/_template brands/<slug>
+#   2. Rellenar los campos marcados TODO
+#   3. Guardar los secretos en el gestor de secretos, NUNCA en este fichero
+#   4. Commit — el reporting diario y la consolidación de P&L la recogen sola
+#
+# Todo lo que iteren los scripts de este repo debe leerse de aquí. Si un script
+# necesita un valor hardcodeado por marca, el sitio correcto es este fichero.
+
+slug: TODO                      # identificador corto, kebab-case. Ej: padel-club
+name: TODO                      # nombre público de la marca
+launched: TODO                  # YYYY-MM-DD del primer drop (null si aún no lanzada)
+status: pre-launch              # pre-launch | live | paused | sunset
+
+positioning:
+  niche: TODO                   # nicho en una frase
+  audience: TODO                # a quién le vendes, concreto
+  target_aov_eur: 100           # ver docs/brand-house/04-economics-gates.md
+  target_gross_margin: 0.58
+
+# ---------------------------------------------------------------- storefront
+shopify:
+  domain: TODO                  # ej: marca.com
+  myshopify: TODO               # ej: marca.myshopify.com
+  expansion_store: true         # true = expansion store del Plus de Cold Culture
+  currency: EUR
+  # credencial en el gestor de secretos bajo: shopify/<slug>/admin_token
+
+# ------------------------------------------------------------------ 3PL / ops
+fulfillment:
+  provider: TODO                # mismo 3PL que Cold Culture
+  sku_prefix: TODO              # prefijo obligatorio, ej: PDL- — evita colisiones
+  returns_window_days: 30
+
+# ------------------------------------------------------------------------ CRM
+klaviyo:
+  account_id: TODO              # cuenta SEPARADA — ver docs/brand-house/01-tesis-nicho.md
+  sending_domain: TODO          # dominio de envío propio
+  warmup_started: TODO          # YYYY-MM-DD — tarda ~4 semanas
+  flows_cloned_from: cold-culture
+  # credencial: klaviyo/<slug>/api_key
+
+# ---------------------------------------------------------------------- datos
+triple_whale:
+  shop_id: TODO                 # shop separada para P&L limpio
+  # credencial: triplewhale/<slug>/api_key
+
+# -------------------------------------------------------------------- canales
+ad_accounts:
+  # Cuentas y píxeles SEPARADOS. Compartir el pixel de Cold degrada ambas marcas.
+  meta:
+    account_id: TODO
+    pixel_id: TODO
+  tiktok:
+    account_id: TODO
+  google:
+    account_id: TODO
+
+social:
+  instagram: TODO
+  tiktok: TODO
+
+# --------------------------------------------------------------- reporting
+reporting:
+  slack_channel: TODO           # ej: #kpis-padel-club
+  include_in_group_pnl: true
+  timezone: Europe/Madrid
+
+alerts:
+  # Alertas, no dashboards. Un dashboard que hay que abrir no se abre.
+  sales_drop_pct_vs_7d_avg: 30  # alerta si las ventas caen más de un 30%
+  min_blended_roas: 1.3         # alerta tras N días consecutivos por debajo
+  min_blended_roas_days: 3
+  low_stock_days_cover: 14      # alerta si la cobertura baja de 14 días
+
+# ------------------------------------------------- imputación de compartidos
+# Sin esto la marca parece rentable usando gratis la estructura de Cold.
+# Ver docs/brand-house/04-economics-gates.md §5.
+shared_cost_allocation:
+  fulfillment_eur_per_order: TODO
+  cx_eur_per_order: TODO
+  paid_media_team_pct: TODO     # % del coste del equipo imputado a esta marca
+  studio_pct: TODO
+  admin_pct: TODO

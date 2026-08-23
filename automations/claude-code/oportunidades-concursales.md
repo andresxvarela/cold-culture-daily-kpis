@@ -29,29 +29,34 @@ qué se compraría ahí.
 La lista no tiene tope. Si esta semana hay 40 candidatos con encaje, van los 40. Lo que no
 puede pasar es que metas relleno para engordarla.
 
-## Dónde buscar
+## Dónde buscar: dos fijos y dos rotatorios
 
-Registros oficiales primero. Son la fuente; la prensa es el complemento.
+La primera ejecución de prueba se comió 13 minutos y 9 $ intentando cubrir nueve países, y la
+cortó el límite de uso de la cuenta antes de guardar nada. Así que ahora el alcance está
+acotado a propósito:
 
-| País | Registro | Qué buscar |
+**Siempre, y a fondo:**
+
+| País | Registro | Por qué fijo |
 |---|---|---|
-| **UE (paraguas)** | Portal Europeo e-Justice, buscador interconectado de registros de insolvencia (Reglamento UE 2015/848) | Barrido transversal cuando dé tiempo |
-| **España** | Registro Público Concursal (`publicidadconcursal.es`) + BOE (edictos de juzgados de lo mercantil) + Portal de Subastas del BOE | Prioridad máxima: mercado propio |
-| **Portugal** | Citius (`citius.mj.pt`), publicações de insolvências | Prioridad alta: ahí está su producción europea (Norte, Guimarães, Barcelos) |
-| **Italia** | Portale delle Vendite Pubbliche (`pvp.giustizia.it`), Registro Imprese | Fallimenti, concordato preventivo, amministrazione straordinaria |
-| **Francia** | BODACC (`bodacc.fr`, y su open data en `data.economie.gouv.fr`) | Redressement y liquidation judiciaire. Es el más fácil de filtrar por código de actividad |
-| **Alemania** | `insolvenzbekanntmachungen.de` | Regelinsolvenz |
-| **Países Bajos** | Centraal Insolventieregister (`insolventies.rechtspraak.nl`) | Faillissementen |
-| **Bélgica** | RegSol + Moniteur Belge / Belgisch Staatsblad | Faillites |
-| **Reino Unido** | The Gazette (`thegazette.co.uk`), avisos de insolvencia + Companies House | Administration, CVA, liquidation |
+| **España** | Registro Público Concursal (`publicidadconcursal.es`), BOE, Portal de Subastas del BOE | Es su mercado |
+| **Portugal** | Citius (`citius.mj.pt`) | Ahí está su producción europea: Norte, Guimarães, Barcelos |
 
-No des por buenas estas URLs: verifica cada una al abrirla y, si alguna ha cambiado, busca el
-registro oficial vigente de ese país. Si un registro no es accesible esta semana, **dilo
-explícitamente en el informe** en vez de callarlo — un país en silencio parece un país sin
-concursos, y no es lo mismo.
+**Y solo dos más, rotando por día del mes:**
 
-Cubre primero España y Portugal a fondo; después el resto en la medida en que dé tiempo.
-Mejor ocho países en superficie y dos a fondo que uno perfecto y ocho en blanco.
+| Días | Países |
+|---|---|
+| 1–7 | Italia (`pvp.giustizia.it`) y Francia (`bodacc.fr` + open data) |
+| 8–14 | Alemania (`insolvenzbekanntmachungen.de`) y Países Bajos (`insolventies.rechtspraak.nl`) |
+| 15–21 | Bélgica (RegSol, Moniteur Belge) y Reino Unido (`thegazette.co.uk`) |
+| 22–31 | Francia y Reino Unido |
+
+En un mes se cubre toda Europa, pero ninguna ejecución se pasa de presupuesto. Cuatro países
+por semana entran en 25 minutos; nueve no.
+
+Cuando un registro bloquea (captcha, certificado digital, JavaScript, 403), máximo dos
+intentos: se anota y se tira del Portal Europeo e-Justice —el índice oficial de los registros
+nacionales, por si la URL ha cambiado— o de la prensa sectorial.
 
 ### Filtro por actividad
 
@@ -171,6 +176,25 @@ lo único que se puede hacer es escribirle a Andrés.
 | Memoria | Rama `informes-concursales` del repo |
 | Email HTML | Pendiente de las dos variables de entorno |
 
-El cron va en UTC: en invierno (CET) el disparo se adelanta a las 05:31 hora española. La
-investigación tarda entre 20 y 40 minutos, así que el informe aterriza sobre las 07:00 en
-verano y sobre las 06:00 en invierno. Si molesta, cambiar a `30 5 * * 5` entre octubre y marzo.
+### Lo que enseñó la ejecución de prueba (23 ago)
+
+Se lanzó a mano para comprobar que la rutina funciona. Resultado: **se ejecutó y produjo
+trabajo (13 min, 243k tokens de salida, 9,16 $), pero la cortó el límite de uso de siete días
+de la cuenta y no llegó a guardar nada** — la rama `informes-concursales` no se creó.
+
+Tres cambios salieron de ahí, todos ya aplicados al prompt de la rutina:
+
+1. **Guardar antes de investigar.** El informe se crea, commitea y empuja vacío al principio,
+   y se reescribe al final. Antes el archivo era el último paso, así que una sesión cortada se
+   perdía entera. Ahora una ejecución que muera a mitad deja al menos constancia.
+2. **Alcance acotado y rotatorio** (arriba). Cuatro países por ejecución en vez de nueve.
+3. **Presupuesto explícito de 25 minutos** de investigación, y máximo dos intentos por
+   registro bloqueado. Y el cruce razón social → marca solo con los candidatos que ya pintan
+   bien: es lo que más tiempo consume.
+
+**Coste a vigilar:** ~9 $ por ejecución en la prueba sin acotar. Con el alcance rotatorio
+debería bajar bastante, pero conviene mirar la segunda ejecución real antes de darlo por
+bueno. Sale de la misma cuota que el uso propio de Claude.
+
+El cron va en UTC: en invierno (CET) el disparo se adelanta a las 05:31 hora española. Si
+molesta, cambiar a `30 5 * * 5` entre octubre y marzo.

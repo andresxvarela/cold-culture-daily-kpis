@@ -232,9 +232,90 @@ const verificar = {
   pinData: {},
 };
 
+// ------------------------------------------------------- relay de email
+
+// Webhook que envía un correo HTML. Lo usa la rutina semanal de concursos, que
+// corre en una sesión sin conector de Gmail y no puede enviar por su cuenta.
+const relay = {
+  name: 'Enviar email — relay Cold Culture',
+  nodes: [
+    nodo('e1000000-0000-4000-8000-000000000001', 'Webhook', 'n8n-nodes-base.webhook', 2, [-260, 300], {
+      httpMethod: 'POST',
+      path: 'cold-brief-email',
+      authentication: 'headerAuth',
+      responseMode: 'lastNode',
+      options: {},
+    }),
+    nodo('e1000000-0000-4000-8000-000000000002', 'Validar', 'n8n-nodes-base.code', 2, [-40, 300], {
+      jsCode: leer('src/validar-envio.js'),
+    }),
+    nodo('e1000000-0000-4000-8000-000000000003', 'Enviar (Gmail)', 'n8n-nodes-base.gmail', 2.1, [180, 220], {
+      resource: 'message',
+      operation: 'send',
+      sendTo: '={{ $json.para }}',
+      subject: '={{ $json.asunto }}',
+      emailType: 'html',
+      message: '={{ $json.html }}',
+      options: { appendAttribution: false },
+    }),
+    nodo(
+      'e1000000-0000-4000-8000-000000000004',
+      'Enviar (SMTP alternativo)',
+      'n8n-nodes-base.emailSend',
+      2.1,
+      [180, 400],
+      {
+        fromEmail: 'brief@coldcultureworldwide.com',
+        toEmail: '={{ $json.para }}',
+        subject: '={{ $json.asunto }}',
+        emailFormat: 'html',
+        html: '={{ $json.html }}',
+        options: {},
+      },
+      { disabled: true },
+    ),
+    nota(
+      'f1000000-0000-4000-8000-000000000001',
+      [-260, 20],
+      680,
+      240,
+      [
+        '## Relay de email',
+        '',
+        'Recibe `POST {asunto, html}` y lo manda por correo. Lo usa la **rutina semanal de',
+        'oportunidades concursales**, que corre en una sesión de Claude Code sin conector de Gmail.',
+        '',
+        '### Cerrado por dos sitios',
+        '1. **Header Auth** en el nodo Webhook: crea la credencial (p. ej. `X-Brief-Token: <secreto largo>`).',
+        '2. El **destinatario está fijado en el nodo Validar**, no se lee del payload. Aunque se filtre la',
+        '   URL y el token, solo se puede escribir a Andrés — no es un relay abierto.',
+        '',
+        'Copia la **Production URL** del webhook y pégala en la rutina (ver',
+        '`automations/claude-code/oportunidades-concursales.md`). Hay que **activar** el workflow:',
+        'la URL de test solo vive un rato.',
+      ].join('\n'),
+      4,
+    ),
+  ],
+  connections: {
+    Webhook: conexion('Validar'),
+    Validar: {
+      main: [
+        [
+          { node: 'Enviar (Gmail)', type: 'main', index: 0 },
+          { node: 'Enviar (SMTP alternativo)', type: 'main', index: 0 },
+        ],
+      ],
+    },
+  },
+  settings: { executionOrder: 'v1', timezone: 'Europe/Madrid', saveDataErrorExecution: 'all' },
+  pinData: {},
+};
+
 for (const [fichero, wf] of [
   ['brief-diario.workflow.json', brief],
   ['verificar-fuentes.workflow.json', verificar],
+  ['enviar-email.workflow.json', relay],
 ]) {
   writeFileSync(join(AQUI, fichero), `${JSON.stringify(wf, null, 2)}\n`);
   console.log(`escrito ${fichero} (${wf.nodes.length} nodos)`);

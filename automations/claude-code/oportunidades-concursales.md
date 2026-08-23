@@ -115,17 +115,51 @@ diferencia entre este informe y una lista de edictos.
 5. **Español de España**, directo. El "por qué" de cada candidato es una frase, no un párrafo.
 6. Si una semana no hay nada con encaje, el informe es corto y lo dice. Mejor eso que ruido.
 
-## Entrega
+## Memoria: el repo, no Gmail
 
-**El informe es la respuesta final de la sesión.** La rutina tiene activadas las
-notificaciones por email y push, así que ese texto llega al correo de Andrés como resumen de
-la ejecución. Por eso el prompt insiste en que la respuesta final contenga el informe entero
-y no un "he preparado el informe".
+Cada ejecución arranca una sesión limpia, así que la rutina no recuerda nada por sí sola. El
+archivo vive en el repo, en la rama **`informes-concursales`**, en `informes/concursales/AAAA-MM-DD.md`.
 
-Si la sesión disparada tiene herramientas de Gmail, además envía el informe como email HTML
-(`Oportunidades concursales · <fecha>`, 640px, cabecera negra, plazos en negrita) y comprueba
-los informes de las 8 semanas anteriores para no repetir candidatos. Si no las tiene, lo dice
-en una línea y sigue: no falla por eso.
+Antes de investigar hace `git fetch` de esa rama y lee los 8 informes más recientes; al
+terminar escribe el suyo y lo empuja. Un candidato ya reportado no vuelve salvo que haya
+novedad — cambio de fase, plazo nuevo, comprador a la vista — y entonces lo dice: *"ya
+reportado el 12/09, ahora en liquidación"*.
+
+Rama aparte a propósito: los informes semanales no tienen por qué ensuciar las ramas de
+código, y así da igual cuál sea la rama por defecto del repo.
+
+## Entrega: tres caminos, ninguno bloqueante
+
+| | Qué llega | Necesita |
+|---|---|---|
+| **Notificación de la rutina** | El informe completo en markdown, al correo y al móvil | Nada. Ya funciona |
+| **Email HTML** | El informe maquetado, vía el relay de n8n | Dos variables de entorno |
+| **Repo** | El histórico consultable | Nada. Ya funciona |
+
+El informe **siempre** sale por el primer camino: el prompt obliga a que la respuesta final
+sea el informe entero, y las notificaciones por email y push están activadas. Los otros dos
+son mejoras, no dependencias.
+
+### Activar el email HTML
+
+La rutina no tiene conector de Gmail: esta organización no permite adjuntarlos desde la API.
+En vez de pelear con eso, envía por el **relay de n8n**
+([`../n8n/enviar-email.workflow.json`](../n8n/enviar-email.workflow.json)), que ya usa la misma
+credencial de correo que el brief diario.
+
+1. Importa y **activa** `enviar-email.workflow.json` en n8n.
+2. Crea una credencial **Header Auth** para el nodo *Webhook*: nombre `X-Brief-Token`, valor
+   un secreto largo que generes tú.
+3. Copia la **Production URL** del webhook.
+4. En el entorno de Claude Code (claude.ai → el entorno de este repo → variables de entorno),
+   añade `COLD_BRIEF_WEBHOOK_URL` y `COLD_BRIEF_WEBHOOK_TOKEN`.
+
+En cuanto existan las dos variables, la rutina manda el HTML. Si no existen, se salta el paso
+y lo dice en una línea, sin fallar.
+
+El relay está cerrado por dos sitios: exige la cabecera de autenticación, y **el destinatario
+está fijado en el nodo `Validar`**, no se lee del payload. Aunque se filtren la URL y el token,
+lo único que se puede hacer es escribirle a Andrés.
 
 ## Estado
 
@@ -133,20 +167,10 @@ en una línea y sigue: no falla por eso.
 |---|---|
 | Routine | `trig_012CBE4wnxpEnkvWBd2bH86g` |
 | Cadencia | Viernes, `30 4 * * 5` UTC — 06:31 CEST |
-| Sesión | Nueva en cada disparo |
-| Entrega | Notificación por email + push; Gmail HTML si hay conector |
+| Sesión | Nueva en cada disparo, notificaciones por email y push |
+| Memoria | Rama `informes-concursales` del repo |
+| Email HTML | Pendiente de las dos variables de entorno |
 
-### Pendiente: el conector de Gmail
-
-La rutina se creó **sin conectores** — esta organización no permite adjuntarlos desde la API,
-y sin Gmail la sesión no puede ni enviar el HTML ni mirar el histórico para no repetirse.
-Mientras tanto el informe llega igual, como notificación de la rutina.
-
-Para arreglarlo: en claude.ai → Routines, abrir *Oportunidades concursales en moda (Europa)*
-y añadirle el conector de Gmail. El prompt ya está escrito para aprovecharlo en cuanto exista.
-
-### Dos avisos sobre el horario
-
-- El cron va en UTC. En invierno (CET) el disparo se adelanta a las 05:31 hora española. Si
-  molesta, cambiar a `30 5 * * 5` entre octubre y marzo.
-- La investigación tarda entre 20 y 40 minutos, así que el informe aterriza sobre las 07:00.
+El cron va en UTC: en invierno (CET) el disparo se adelanta a las 05:31 hora española. La
+investigación tarda entre 20 y 40 minutos, así que el informe aterriza sobre las 07:00 en
+verano y sobre las 06:00 en invierno. Si molesta, cambiar a `30 5 * * 5` entre octubre y marzo.

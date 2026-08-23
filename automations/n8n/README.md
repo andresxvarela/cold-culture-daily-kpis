@@ -19,7 +19,8 @@ Concursal español y sus equivalentes europeos son buscadores web sin API: hay q
 leer edictos en cinco idiomas y cruzar la razón social con la marca comercial. Un nodo HTTP no
 hace eso.
 
-Eso lo hace una rutina de Claude Code que corre los viernes y manda su propio correo. Ver
+Eso lo hace una rutina de Claude Code que corre los viernes, guarda su histórico en el repo y
+manda el informe por el relay de correo de aquí al lado. Ver
 [`../claude-code/oportunidades-concursales.md`](../claude-code/oportunidades-concursales.md).
 
 ## Cómo funciona
@@ -56,10 +57,11 @@ Arregla o borra en `fuentes.json` lo que falle, y regenera:
 node automations/n8n/build.mjs
 ```
 
-**2. Importa los dos workflows** en n8n (*Workflows → Import from File*):
+**2. Importa los tres workflows** en n8n (*Workflows → Import from File*):
 
 - `brief-diario.workflow.json` — el newsletter
 - `verificar-fuentes.workflow.json` — chequeo de feeds a mano, misma comprobación desde dentro de n8n
+- `enviar-email.workflow.json` — relay: recibe `POST {asunto, html}` y lo manda por correo. Lo usa la rutina semanal de concursos, que corre sin conector de Gmail. Hay que **activarlo** y darle una credencial *Header Auth*; el destinatario está fijado en código, no se lee del payload
 
 **3. Credenciales.** Dos, y ninguna va en este repo:
 

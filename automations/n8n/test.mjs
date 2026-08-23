@@ -14,6 +14,7 @@ const R = dirname(fileURLToPath(import.meta.url));
 const SP = mkdtempSync(join(tmpdir(), 'brief-'));
 const wf = JSON.parse(readFileSync(join(R, 'brief-diario.workflow.json'), 'utf8'));
 const wfv = JSON.parse(readFileSync(join(R, 'verificar-fuentes.workflow.json'), 'utf8'));
+const wfr = JSON.parse(readFileSync(join(R, 'enviar-email.workflow.json'), 'utf8'));
 const code = (n) => wf.nodes.find((x) => x.name === n).parameters.jsCode;
 
 let ok = 0;
@@ -126,6 +127,22 @@ check('si el JSON es ilegible, el correo sale igual', e3.degradado === true && e
 
 const inf = ejec(wfv.nodes.find((n) => n.name === 'Informe de fuentes').parameters.jsCode, respuestas, { Fuentes: fuentes })[0].json;
 check(`el verificador señala las 2 rotas (${inf.resumen})`, inf.a_revisar.length === 2);
+
+// ------------------------------------------------------------ relay de email
+
+const validar = wfr.nodes.find((n) => n.name === 'Validar').parameters.jsCode;
+const relay = (body) => ejec(validar, [{ json: { body } }], {});
+const falla = (body) => {
+  try { relay(body); return false; } catch { return true; }
+};
+
+const enviado = relay({ asunto: 'Oportunidades concursales · 28 ago', html: '<html><body>informe largo de verdad</body></html>' });
+check('el relay acepta un envío válido', enviado[0].json.asunto.startsWith('Oportunidades'));
+check('el relay ignora el destinatario del payload', relay({ para: 'otro@ajeno.com', html: '<p>'.padEnd(60, 'x') })[0].json.para === 'andres@coldcultureworldwide.com');
+check('el relay rechaza html vacío', falla({ asunto: 'x', html: '' }));
+check('el relay rechaza payloads gigantes', falla({ asunto: 'x', html: 'y'.repeat(900001) }));
+check('el relay limpia saltos de línea del asunto (inyección de cabecera)', !relay({ asunto: 'a\r\nBcc: x@y.com', html: '<p>'.padEnd(60, 'x') })[0].json.asunto.includes('\n'));
+check('el webhook exige cabecera de autenticación', wfr.nodes.find((n) => n.name === 'Webhook').parameters.authentication === 'headerAuth');
 
 console.log(`\n${ok} comprobaciones OK, ${ko} fallos`);
 console.log(`Vista previa del correo en ${SP}`);

@@ -1,0 +1,126 @@
+{
+  "name": "Enviar email — relay Cold Culture",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cold-brief-email",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "e1000000-0000-4000-8000-000000000001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Node: \"Validar\"  ·  Code (Run Once for All Items)\n//\n// El webhook envía correo, así que es un relay: hay que cerrarlo.\n// El destinatario está fijado aquí y se ignora lo que venga en el payload —\n// aunque alguien consiga la URL y la cabecera, solo puede escribirle a Andrés.\n\nconst DESTINO = 'andres@coldcultureworldwide.com';\n\nconst b = $input.first().json?.body ?? {};\n\nconst html = String(b.html ?? '');\nif (html.length < 20) throw new Error('El campo \"html\" viene vacío o es demasiado corto.');\nif (html.length > 900000) throw new Error(`El campo \"html\" ocupa ${html.length} bytes; el tope son 900 KB.`);\n\nconst asunto = String(b.asunto ?? '').replace(/[\\r\\n]+/g, ' ').trim().slice(0, 200) || 'Informe Cold Culture';\n\nreturn [{ json: { para: DESTINO, asunto, html, bytes: html.length, recibido: new Date().toISOString() } }];\n"
+      },
+      "id": "e1000000-0000-4000-8000-000000000002",
+      "name": "Validar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -40,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.para }}",
+        "subject": "={{ $json.asunto }}",
+        "emailType": "html",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "e1000000-0000-4000-8000-000000000003",
+      "name": "Enviar (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        180,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "brief@coldcultureworldwide.com",
+        "toEmail": "={{ $json.para }}",
+        "subject": "={{ $json.asunto }}",
+        "emailFormat": "html",
+        "html": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "e1000000-0000-4000-8000-000000000004",
+      "name": "Enviar (SMTP alternativo)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        180,
+        400
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "## Relay de email\n\nRecibe `POST {asunto, html}` y lo manda por correo. Lo usa la **rutina semanal de\noportunidades concursales**, que corre en una sesión de Claude Code sin conector de Gmail.\n\n### Cerrado por dos sitios\n1. **Header Auth** en el nodo Webhook: crea la credencial (p. ej. `X-Brief-Token: <secreto largo>`).\n2. El **destinatario está fijado en el nodo Validar**, no se lee del payload. Aunque se filtre la\n   URL y el token, solo se puede escribir a Andrés — no es un relay abierto.\n\nCopia la **Production URL** del webhook y pégala en la rutina (ver\n`automations/claude-code/oportunidades-concursales.md`). Hay que **activar** el workflow:\nla URL de test solo vive un rato.",
+        "width": 680,
+        "height": 240,
+        "color": 4
+      },
+      "id": "f1000000-0000-4000-8000-000000000001",
+      "name": "Instrucciones",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        20
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar": {
+      "main": [
+        [
+          {
+            "node": "Enviar (Gmail)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Enviar (SMTP alternativo)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Madrid",
+    "saveDataErrorExecution": "all"
+  },
+  "pinData": {}
+}

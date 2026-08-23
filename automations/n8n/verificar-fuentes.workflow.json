@@ -1,0 +1,148 @@
+{
+  "name": "Verificar fuentes — Brief Cold Culture",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c1000000-0000-4000-8000-000000000001",
+      "name": "Ejecutar a mano",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Node: \"Fuentes\"  ·  Code (Run Once for All Items)\n//\n// Emite un item por feed a descargar. La lista NO se edita aquí:\n// se edita en automations/n8n/fuentes.json y se regenera con `node automations/n8n/build.mjs`.\n\n// __FUENTES_INICIO__  (generado por build.mjs — no editar aquí)\nconst CONFIG = {\n  \"fuentes\": [\n    {\n      \"nombre\": \"Modaes\",\n      \"categoria\": \"moda\",\n      \"peso\": 3,\n      \"url\": \"https://www.modaes.es/feed\"\n    },\n    {\n      \"nombre\": \"Vogue Business\",\n      \"categoria\": \"moda\",\n      \"peso\": 3,\n      \"url\": \"https://www.voguebusiness.com/feed/rss\"\n    },\n    {\n      \"nombre\": \"Business of Fashion\",\n      \"categoria\": \"moda\",\n      \"peso\": 3,\n      \"url\": \"https://www.businessoffashion.com/rss\"\n    },\n    {\n      \"nombre\": \"FashionUnited\",\n      \"categoria\": \"moda\",\n      \"peso\": 2,\n      \"url\": \"https://fashionunited.com/rss/news\"\n    },\n    {\n      \"nombre\": \"FashionNetwork ES\",\n      \"categoria\": \"moda\",\n      \"peso\": 2,\n      \"url\": \"https://es.fashionnetwork.com/rss/actualidad.xml\"\n    },\n    {\n      \"nombre\": \"Retail Dive\",\n      \"categoria\": \"moda\",\n      \"peso\": 2,\n      \"url\": \"https://www.retaildive.com/feeds/news/\"\n    },\n    {\n      \"nombre\": \"Glossy\",\n      \"categoria\": \"moda\",\n      \"peso\": 2,\n      \"url\": \"https://www.glossy.co/feed/\"\n    },\n    {\n      \"nombre\": \"Modern Retail\",\n      \"categoria\": \"moda\",\n      \"peso\": 2,\n      \"url\": \"https://www.modernretail.co/feed/\"\n    },\n    {\n      \"nombre\": \"Ecommerce News EU\",\n      \"categoria\": \"moda\",\n      \"peso\": 1,\n      \"url\": \"https://ecommercenews.eu/feed/\"\n    },\n    {\n      \"nombre\": \"The Loadstar\",\n      \"categoria\": \"supply\",\n      \"peso\": 3,\n      \"url\": \"https://theloadstar.com/feed/\"\n    },\n    {\n      \"nombre\": \"Supply Chain Dive\",\n      \"categoria\": \"supply\",\n      \"peso\": 3,\n      \"url\": \"https://www.supplychaindive.com/feeds/news/\"\n    },\n    {\n      \"nombre\": \"FreightWaves\",\n      \"categoria\": \"supply\",\n      \"peso\": 2,\n      \"url\": \"https://www.freightwaves.com/feed\"\n    },\n    {\n      \"nombre\": \"gCaptain\",\n      \"categoria\": \"supply\",\n      \"peso\": 1,\n      \"url\": \"https://gcaptain.com/feed/\"\n    },\n    {\n      \"nombre\": \"Splash247\",\n      \"categoria\": \"supply\",\n      \"peso\": 1,\n      \"url\": \"https://splash247.com/feed/\"\n    },\n    {\n      \"nombre\": \"Politico Europe\",\n      \"categoria\": \"supply\",\n      \"peso\": 2,\n      \"url\": \"https://www.politico.eu/feed/\"\n    },\n    {\n      \"nombre\": \"TechCrunch AI\",\n      \"categoria\": \"ia\",\n      \"peso\": 3,\n      \"url\": \"https://techcrunch.com/category/artificial-intelligence/feed/\"\n    },\n    {\n      \"nombre\": \"The Verge AI\",\n      \"categoria\": \"ia\",\n      \"peso\": 2,\n      \"url\": \"https://www.theverge.com/rss/ai-artificial-intelligence/index.xml\"\n    },\n    {\n      \"nombre\": \"VentureBeat AI\",\n      \"categoria\": \"ia\",\n      \"peso\": 2,\n      \"url\": \"https://venturebeat.com/category/ai/feed/\"\n    },\n    {\n      \"nombre\": \"Ars Technica AI\",\n      \"categoria\": \"ia\",\n      \"peso\": 2,\n      \"url\": \"https://arstechnica.com/ai/feed/\"\n    },\n    {\n      \"nombre\": \"MIT Tech Review AI\",\n      \"categoria\": \"ia\",\n      \"peso\": 2,\n      \"url\": \"https://www.technologyreview.com/topic/artificial-intelligence/feed/\"\n    },\n    {\n      \"nombre\": \"Anthropic\",\n      \"categoria\": \"ia\",\n      \"peso\": 3,\n      \"url\": \"https://www.anthropic.com/news/rss.xml\"\n    },\n    {\n      \"nombre\": \"OpenAI\",\n      \"categoria\": \"ia\",\n      \"peso\": 3,\n      \"url\": \"https://openai.com/news/rss.xml\"\n    },\n    {\n      \"nombre\": \"Hypebeast\",\n      \"categoria\": \"street\",\n      \"peso\": 3,\n      \"url\": \"https://hypebeast.com/feed\"\n    },\n    {\n      \"nombre\": \"Hypebeast Footwear\",\n      \"categoria\": \"street\",\n      \"peso\": 2,\n      \"url\": \"https://hypebeast.com/footwear/feed\"\n    },\n    {\n      \"nombre\": \"Highsnobiety\",\n      \"categoria\": \"street\",\n      \"peso\": 3,\n      \"url\": \"https://www.highsnobiety.com/feed\"\n    },\n    {\n      \"nombre\": \"Sneaker News\",\n      \"categoria\": \"street\",\n      \"peso\": 2,\n      \"url\": \"https://sneakernews.com/feed/\"\n    },\n    {\n      \"nombre\": \"Nice Kicks\",\n      \"categoria\": \"street\",\n      \"peso\": 1,\n      \"url\": \"https://www.nicekicks.com/feed/\"\n    },\n    {\n      \"nombre\": \"Complex Style\",\n      \"categoria\": \"street\",\n      \"peso\": 2,\n      \"url\": \"https://www.complex.com/style/rss\"\n    }\n  ],\n  \"google_news\": [\n    {\n      \"categoria\": \"moda\",\n      \"peso\": 2,\n      \"idioma\": \"es\",\n      \"q\": \"moda negocio OR facturación OR resultados marca ropa\"\n    },\n    {\n      \"categoria\": \"moda\",\n      \"peso\": 2,\n      \"idioma\": \"es\",\n      \"q\": \"Inditex OR Mango OR Tendam OR Shein OR Temu España\"\n    },\n    {\n      \"categoria\": \"moda\",\n      \"peso\": 2,\n      \"idioma\": \"en\",\n      \"q\": \"fashion brand results OR DTC OR wholesale strategy\"\n    },\n    {\n      \"categoria\": \"supply\",\n      \"peso\": 3,\n      \"idioma\": \"es\",\n      \"q\": \"aranceles textil OR aduanas OR importación ropa España\"\n    },\n    {\n      \"categoria\": \"supply\",\n      \"peso\": 3,\n      \"idioma\": \"es\",\n      \"q\": \"huelga transporte OR paro paquetería OR logística España\"\n    },\n    {\n      \"categoria\": \"supply\",\n      \"peso\": 3,\n      \"idioma\": \"en\",\n      \"q\": \"EU de minimis OR customs parcel OR textile tariff\"\n    },\n    {\n      \"categoria\": \"supply\",\n      \"peso\": 2,\n      \"idioma\": \"en\",\n      \"q\": \"ocean freight rates Asia Europe OR port congestion\"\n    },\n    {\n      \"categoria\": \"supply\",\n      \"peso\": 2,\n      \"idioma\": \"es\",\n      \"q\": \"pasaporte digital producto OR ley residuos textil OR RAP textil\"\n    },\n    {\n      \"categoria\": \"ia\",\n      \"peso\": 3,\n      \"idioma\": \"en\",\n      \"q\": \"AI tool launch ecommerce OR marketing OR creative\"\n    },\n    {\n      \"categoria\": \"ia\",\n      \"peso\": 2,\n      \"idioma\": \"es\",\n      \"q\": \"inteligencia artificial herramienta lanzamiento empresa\"\n    },\n    {\n      \"categoria\": \"street\",\n      \"peso\": 3,\n      \"idioma\": \"en\",\n      \"q\": \"streetwear brand collaboration OR drop\"\n    },\n    {\n      \"categoria\": \"street\",\n      \"peso\": 2,\n      \"idioma\": \"es\",\n      \"q\": \"streetwear España marca ropa urbana\"\n    }\n  ]\n};\n// __FUENTES_FIN__\n\n// Google News es la red de seguridad: si un feed de editor cambia de URL o se cae,\n// las búsquedas siguen trayendo cobertura de esa categoría.\nconst googleNews = (q, idioma) => {\n  const loc = idioma === 'es'\n    ? 'hl=es&gl=ES&ceid=ES:es'\n    : 'hl=en-US&gl=US&ceid=US:en';\n  return `https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:2d`)}&${loc}`;\n};\n\nconst items = [];\n\nfor (const f of CONFIG.fuentes) {\n  items.push({ json: { nombre: f.nombre, categoria: f.categoria, peso: f.peso, url: f.url, tipo: 'directo' } });\n}\n\nfor (const g of CONFIG.google_news) {\n  items.push({\n    json: {\n      nombre: `Google News · ${g.q.slice(0, 40)}`,\n      categoria: g.categoria,\n      peso: g.peso,\n      url: googleNews(g.q, g.idioma),\n      tipo: 'google',\n    },\n  });\n}\n\nreturn items;\n"
+      },
+      "id": "c1000000-0000-4000-8000-000000000002",
+      "name": "Fuentes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -40,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 ColdCultureBrief/1.0"
+            },
+            {
+              "name": "Accept",
+              "value": "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, */*;q=0.8"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 6,
+              "batchInterval": 400
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": true,
+              "maxRedirects": 5
+            }
+          },
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 20000
+        }
+      },
+      "id": "c1000000-0000-4000-8000-000000000003",
+      "name": "Descargar feeds",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        180,
+        300
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Node: \"Informe de fuentes\"  ·  Code (Run Once for All Items)\n//\n// Workflow de verificación: dice qué feeds responden y cuántas entradas traen.\n// Un feed OK con 0 entradas recientes no es un error (puede ser un día flojo),\n// pero varios días seguidos a 0 suele significar que la URL ha cambiado.\n\nconst fuentes = $('Fuentes').all().map((i) => i.json);\nconst respuestas = $input.all();\n\nconst filas = fuentes.map((f, i) => {\n  const r = respuestas[i]?.json ?? {};\n  const cuerpo = typeof r.data === 'string' ? r.data : '';\n  const esXml = /<(rss|feed|rdf:RDF)\\b/i.test(cuerpo);\n  const entradas = (cuerpo.match(/<(item|entry)\\b/gi) ?? []).length;\n\n  let estado;\n  if (r.error) estado = 'FALLO';\n  else if (!cuerpo) estado = 'VACÍO';\n  else if (!esXml) estado = 'NO ES XML';\n  else if (!entradas) estado = 'XML SIN ENTRADAS';\n  else estado = 'OK';\n\n  return {\n    estado,\n    nombre: f.nombre,\n    categoria: f.categoria,\n    tipo: f.tipo,\n    entradas,\n    bytes: cuerpo.length,\n    detalle: r.error ? String(r.error.message ?? r.error).slice(0, 160) : '',\n    url: f.url,\n  };\n});\n\nconst rotas = filas.filter((f) => f.estado !== 'OK');\nfilas.sort((a, b) => (a.estado === 'OK') - (b.estado === 'OK') || a.nombre.localeCompare(b.nombre));\n\nreturn [\n  {\n    json: {\n      resumen: `${filas.length - rotas.length}/${filas.length} fuentes OK`,\n      a_revisar: rotas.map((f) => `${f.nombre} — ${f.estado}${f.detalle ? `: ${f.detalle}` : ''}`),\n      detalle: filas,\n    },\n  },\n];\n"
+      },
+      "id": "c1000000-0000-4000-8000-000000000004",
+      "name": "Informe de fuentes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Verificar fuentes\n\nPulsa **Test workflow** y mira la salida del último nodo:\n\n- `resumen` → cuántas fuentes responden.\n- `a_revisar` → las que hay que arreglar o quitar.\n\nArregla la URL en `automations/n8n/fuentes.json`, ejecuta `node automations/n8n/build.mjs`\ny vuelve a importar los dos workflows.",
+        "width": 620,
+        "height": 180,
+        "color": 4
+      },
+      "id": "d1000000-0000-4000-8000-000000000001",
+      "name": "Instrucciones",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        60
+      ]
+    }
+  ],
+  "connections": {
+    "Ejecutar a mano": {
+      "main": [
+        [
+          {
+            "node": "Fuentes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fuentes": {
+      "main": [
+        [
+          {
+            "node": "Descargar feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Descargar feeds": {
+      "main": [
+        [
+          {
+            "node": "Informe de fuentes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Madrid"
+  },
+  "pinData": {}
+}

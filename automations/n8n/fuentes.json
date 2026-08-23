@@ -1,0 +1,59 @@
+{
+  "_comment": "Lista canónica de fuentes del brief diario. Editar aquí y ejecutar `node automations/n8n/build.mjs` para regenerar los workflows. Validar con `node scripts/check-feeds.mjs`.",
+  "categorias": {
+    "moda": "Moda / negocio",
+    "supply": "Cadena de suministro, transporte y política",
+    "ia": "IA: lanzamientos y herramientas",
+    "street": "Streetwear y cultura"
+  },
+  "fuentes": [
+    { "nombre": "Modaes",              "categoria": "moda",   "peso": 3, "url": "https://www.modaes.es/feed" },
+    { "nombre": "Vogue Business",      "categoria": "moda",   "peso": 3, "url": "https://www.voguebusiness.com/feed/rss" },
+    { "nombre": "Business of Fashion", "categoria": "moda",   "peso": 3, "url": "https://www.businessoffashion.com/rss" },
+    { "nombre": "FashionUnited",       "categoria": "moda",   "peso": 2, "url": "https://fashionunited.com/rss/news" },
+    { "nombre": "FashionNetwork ES",   "categoria": "moda",   "peso": 2, "url": "https://es.fashionnetwork.com/rss/actualidad.xml" },
+    { "nombre": "Retail Dive",         "categoria": "moda",   "peso": 2, "url": "https://www.retaildive.com/feeds/news/" },
+    { "nombre": "Glossy",              "categoria": "moda",   "peso": 2, "url": "https://www.glossy.co/feed/" },
+    { "nombre": "Modern Retail",       "categoria": "moda",   "peso": 2, "url": "https://www.modernretail.co/feed/" },
+    { "nombre": "Ecommerce News EU",   "categoria": "moda",   "peso": 1, "url": "https://ecommercenews.eu/feed/" },
+
+    { "nombre": "The Loadstar",        "categoria": "supply", "peso": 3, "url": "https://theloadstar.com/feed/" },
+    { "nombre": "Supply Chain Dive",   "categoria": "supply", "peso": 3, "url": "https://www.supplychaindive.com/feeds/news/" },
+    { "nombre": "FreightWaves",        "categoria": "supply", "peso": 2, "url": "https://www.freightwaves.com/feed" },
+    { "nombre": "gCaptain",            "categoria": "supply", "peso": 1, "url": "https://gcaptain.com/feed/" },
+    { "nombre": "Splash247",           "categoria": "supply", "peso": 1, "url": "https://splash247.com/feed/" },
+    { "nombre": "Politico Europe",     "categoria": "supply", "peso": 2, "url": "https://www.politico.eu/feed/" },
+
+    { "nombre": "TechCrunch AI",       "categoria": "ia",     "peso": 3, "url": "https://techcrunch.com/category/artificial-intelligence/feed/" },
+    { "nombre": "The Verge AI",        "categoria": "ia",     "peso": 2, "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" },
+    { "nombre": "VentureBeat AI",      "categoria": "ia",     "peso": 2, "url": "https://venturebeat.com/category/ai/feed/" },
+    { "nombre": "Ars Technica AI",     "categoria": "ia",     "peso": 2, "url": "https://arstechnica.com/ai/feed/" },
+    { "nombre": "MIT Tech Review AI",  "categoria": "ia",     "peso": 2, "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed/" },
+    { "nombre": "Anthropic",           "categoria": "ia",     "peso": 3, "url": "https://www.anthropic.com/news/rss.xml" },
+    { "nombre": "OpenAI",              "categoria": "ia",     "peso": 3, "url": "https://openai.com/news/rss.xml" },
+
+    { "nombre": "Hypebeast",           "categoria": "street", "peso": 3, "url": "https://hypebeast.com/feed" },
+    { "nombre": "Hypebeast Footwear",  "categoria": "street", "peso": 2, "url": "https://hypebeast.com/footwear/feed" },
+    { "nombre": "Highsnobiety",        "categoria": "street", "peso": 3, "url": "https://www.highsnobiety.com/feed" },
+    { "nombre": "Sneaker News",        "categoria": "street", "peso": 2, "url": "https://sneakernews.com/feed/" },
+    { "nombre": "Nice Kicks",          "categoria": "street", "peso": 1, "url": "https://www.nicekicks.com/feed/" },
+    { "nombre": "Complex Style",       "categoria": "street", "peso": 2, "url": "https://www.complex.com/style/rss" }
+  ],
+  "google_news": [
+    { "categoria": "moda",   "peso": 2, "idioma": "es", "q": "moda negocio OR facturación OR resultados marca ropa" },
+    { "categoria": "moda",   "peso": 2, "idioma": "es", "q": "Inditex OR Mango OR Tendam OR Shein OR Temu España" },
+    { "categoria": "moda",   "peso": 2, "idioma": "en", "q": "fashion brand results OR DTC OR wholesale strategy" },
+
+    { "categoria": "supply", "peso": 3, "idioma": "es", "q": "aranceles textil OR aduanas OR importación ropa España" },
+    { "categoria": "supply", "peso": 3, "idioma": "es", "q": "huelga transporte OR paro paquetería OR logística España" },
+    { "categoria": "supply", "peso": 3, "idioma": "en", "q": "EU de minimis OR customs parcel OR textile tariff" },
+    { "categoria": "supply", "peso": 2, "idioma": "en", "q": "ocean freight rates Asia Europe OR port congestion" },
+    { "categoria": "supply", "peso": 2, "idioma": "es", "q": "pasaporte digital producto OR ley residuos textil OR RAP textil" },
+
+    { "categoria": "ia",     "peso": 3, "idioma": "en", "q": "AI tool launch ecommerce OR marketing OR creative" },
+    { "categoria": "ia",     "peso": 2, "idioma": "es", "q": "inteligencia artificial herramienta lanzamiento empresa" },
+
+    { "categoria": "street", "peso": 3, "idioma": "en", "q": "streetwear brand collaboration OR drop" },
+    { "categoria": "street", "peso": 2, "idioma": "es", "q": "streetwear España marca ropa urbana" }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "name": "Brief diario — Cold Culture",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 7,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "a1000000-0000-4000-8000-000000000001",
+      "name": "Cada día a las 07:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Node: \"Fuentes\"  ·  Code (Run Once for All Items)\n//\n// Emite un item por feed a descargar. La lista NO se edita aquí:\n// se edita en automations/n8n/fuentes.json y se regenera con `node automations/n8n/build.mjs`.\n\n// __FUENTES_INICIO__  (generado por build.mjs — no editar aquí)\nconst CONFIG = {\n  \"fuentes\": [\n    {\n      \"nombre\": \"Modaes\",\n      \"categoria\": \"moda\",\n      \"peso\": 3,\n      \"url\": \"https://www.modaes.es/feed\"\n    },\n    {\n      \"nombre\": \"Vogue Business\",\n      \"categoria\": \"moda\",\n      \"peso\": 3,\n      \"url\": \"https://www.voguebusiness.com/feed/rss\"\n    },\n    {\n      \"nombre\": \"Business of Fashion\",\n      \"categoria\": \"moda\",\n      \"peso\": 3,\n      \"url\": \"https://www.businessoffashion.com/rss\"\n    },\n    {\n      \"nombre\": \"FashionUnited\",\n      \"categoria\": \"moda\",\n      \"peso\": 2,\n      \"url\": \"https://fashionunited.com/rss/news\"\n    },\n    {\n      \"nombre\": \"FashionNetwork ES\",\n      \"categoria\": \"moda\",\n      \"peso\": 2,\n      \"url\": \"https://es.fashionnetwork.com/rss/actualidad.xml\"\n    },\n    {\n      \"nombre\": \"Retail Dive\",\n      \"categoria\": \"moda\",\n      \"peso\": 2,\n      \"url\": \"https://www.retaildive.com/feeds/news/\"\n    },\n    {\n      \"nombre\": \"Glossy\",\n      \"categoria\": \"moda\",\n      \"peso\": 2,\n      \"url\": \"https://www.glossy.co/feed/\"\n    },\n    {\n      \"nombre\": \"Modern Retail\",\n      \"categoria\": \"moda\",\n      \"peso\": 2,\n      \"url\": \"https://www.modernretail.co/feed/\"\n    },\n    {\n      \"nombre\": \"Ecommerce News EU\",\n      \"categoria\": \"moda\",\n      \"peso\": 1,\n      \"url\": \"https://ecommercenews.eu/feed/\"\n    },\n    {\n      \"nombre\": \"The Loadstar\",\n      \"categoria\": \"supply\",\n      \"peso\": 3,\n      \"url\": \"https://theloadstar.com/feed/\"\n    },\n    {\n      \"nombre\": \"Supply Chain Dive\",\n      \"categoria\": \"supply\",\n      \"peso\": 3,\n      \"url\": \"https://www.supplychaindive.com/feeds/news/\"\n    },\n    {\n      \"nombre\": \"FreightWaves\",\n      \"categoria\": \"supply\",\n      \"peso\": 2,\n      \"url\": \"https://www.freightwaves.com/feed\"\n    },\n    {\n      \"nombre\": \"gCaptain\",\n      \"categoria\": \"supply\",\n      \"peso\": 1,\n      \"url\": \"https://gcaptain.com/feed/\"\n    },\n    {\n      \"nombre\": \"Splash247\",\n      \"categoria\": \"supply\",\n      \"peso\": 1,\n      \"url\": \"https://splash247.com/feed/\"\n    },\n    {\n      \"nombre\": \"Politico Europe\",\n      \"categoria\": \"supply\",\n      \"peso\": 2,\n      \"url\": \"https://www.politico.eu/feed/\"\n    },\n    {\n      \"nombre\": \"TechCrunch AI\",\n      \"categoria\": \"ia\",\n      \"peso\": 3,\n      \"url\": \"https://techcrunch.com/category/artificial-intelligence/feed/\"\n    },\n    {\n      \"nombre\": \"The Verge AI\",\n      \"categoria\": \"ia\",\n      \"peso\": 2,\n      \"url\": \"https://www.theverge.com/rss/ai-artificial-intelligence/index.xml\"\n    },\n    {\n      \"nombre\": \"VentureBeat AI\",\n      \"categoria\": \"ia\",\n      \"peso\": 2,\n      \"url\": \"https://venturebeat.com/category/ai/feed/\"\n    },\n    {\n      \"nombre\": \"Ars Technica AI\",\n      \"categoria\": \"ia\",\n      \"peso\": 2,\n      \"url\": \"https://arstechnica.com/ai/feed/\"\n    },\n    {\n      \"nombre\": \"MIT Tech Review AI\",\n      \"categoria\": \"ia\",\n      \"peso\": 2,\n      \"url\": \"https://www.technologyreview.com/topic/artificial-intelligence/feed/\"\n    },\n    {\n      \"nombre\": \"Anthropic\",\n      \"categoria\": \"ia\",\n      \"peso\": 3,\n      \"url\": \"https://www.anthropic.com/news/rss.xml\"\n    },\n    {\n      \"nombre\": \"OpenAI\",\n      \"categoria\": \"ia\",\n      \"peso\": 3,\n      \"url\": \"https://openai.com/news/rss.xml\"\n    },\n    {\n      \"nombre\": \"Hypebeast\",\n      \"categoria\": \"street\",\n      \"peso\": 3,\n      \"url\": \"https://hypebeast.com/feed\"\n    },\n    {\n      \"nombre\": \"Hypebeast Footwear\",\n      \"categoria\": \"street\",\n      \"peso\": 2,\n      \"url\": \"https://hypebeast.com/footwear/feed\"\n    },\n    {\n      \"nombre\": \"Highsnobiety\",\n      \"categoria\": \"street\",\n      \"peso\": 3,\n      \"url\": \"https://www.highsnobiety.com/feed\"\n    },\n    {\n      \"nombre\": \"Sneaker News\",\n      \"categoria\": \"street\",\n      \"peso\": 2,\n      \"url\": \"https://sneakernews.com/feed/\"\n    },\n    {\n      \"nombre\": \"Nice Kicks\",\n      \"categoria\": \"street\",\n      \"peso\": 1,\n      \"url\": \"https://www.nicekicks.com/feed/\"\n    },\n    {\n      \"nombre\": \"Complex Style\",\n      \"categoria\": \"street\",\n      \"peso\": 2,\n      \"url\": \"https://www.complex.com/style/rss\"\n    }\n  ],\n  \"google_news\": [\n    {\n      \"categoria\": \"moda\",\n      \"peso\": 2,\n      \"idioma\": \"es\",\n      \"q\": \"moda negocio OR facturación OR resultados marca ropa\"\n    },\n    {\n      \"categoria\": \"moda\",\n      \"peso\": 2,\n      \"idioma\": \"es\",\n      \"q\": \"Inditex OR Mango OR Tendam OR Shein OR Temu España\"\n    },\n    {\n      \"categoria\": \"moda\",\n      \"peso\": 2,\n      \"idioma\": \"en\",\n      \"q\": \"fashion brand results OR DTC OR wholesale strategy\"\n    },\n    {\n      \"categoria\": \"supply\",\n      \"peso\": 3,\n      \"idioma\": \"es\",\n      \"q\": \"aranceles textil OR aduanas OR importación ropa España\"\n    },\n    {\n      \"categoria\": \"supply\",\n      \"peso\": 3,\n      \"idioma\": \"es\",\n      \"q\": \"huelga transporte OR paro paquetería OR logística España\"\n    },\n    {\n      \"categoria\": \"supply\",\n      \"peso\": 3,\n      \"idioma\": \"en\",\n      \"q\": \"EU de minimis OR customs parcel OR textile tariff\"\n    },\n    {\n      \"categoria\": \"supply\",\n      \"peso\": 2,\n      \"idioma\": \"en\",\n      \"q\": \"ocean freight rates Asia Europe OR port congestion\"\n    },\n    {\n      \"categoria\": \"supply\",\n      \"peso\": 2,\n      \"idioma\": \"es\",\n      \"q\": \"pasaporte digital producto OR ley residuos textil OR RAP textil\"\n    },\n    {\n      \"categoria\": \"ia\",\n      \"peso\": 3,\n      \"idioma\": \"en\",\n      \"q\": \"AI tool launch ecommerce OR marketing OR creative\"\n    },\n    {\n      \"categoria\": \"ia\",\n      \"peso\": 2,\n      \"idioma\": \"es\",\n      \"q\": \"inteligencia artificial herramienta lanzamiento empresa\"\n    },\n    {\n      \"categoria\": \"street\",\n      \"peso\": 3,\n      \"idioma\": \"en\",\n      \"q\": \"streetwear brand collaboration OR drop\"\n    },\n    {\n      \"categoria\": \"street\",\n      \"peso\": 2,\n      \"idioma\": \"es\",\n      \"q\": \"streetwear España marca ropa urbana\"\n    }\n  ]\n};\n// __FUENTES_FIN__\n\n// Google News es la red de seguridad: si un feed de editor cambia de URL o se cae,\n// las búsquedas siguen trayendo cobertura de esa categoría.\nconst googleNews = (q, idioma) => {\n  const loc = idioma === 'es'\n    ? 'hl=es&gl=ES&ceid=ES:es'\n    : 'hl=en-US&gl=US&ceid=US:en';\n  return `https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:2d`)}&${loc}`;\n};\n\nconst items = [];\n\nfor (const f of CONFIG.fuentes) {\n  items.push({ json: { nombre: f.nombre, categoria: f.categoria, peso: f.peso, url: f.url, tipo: 'directo' } });\n}\n\nfor (const g of CONFIG.google_news) {\n  items.push({\n    json: {\n      nombre: `Google News · ${g.q.slice(0, 40)}`,\n      categoria: g.categoria,\n      peso: g.peso,\n      url: googleNews(g.q, g.idioma),\n      tipo: 'google',\n    },\n  });\n}\n\nreturn items;\n"
+      },
+      "id": "a1000000-0000-4000-8000-000000000002",
+      "name": "Fuentes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -40,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 ColdCultureBrief/1.0"
+            },
+            {
+              "name": "Accept",
+              "value": "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, */*;q=0.8"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 6,
+              "batchInterval": 400
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": true,
+              "maxRedirects": 5
+            }
+          },
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 20000
+        }
+      },
+      "id": "a1000000-0000-4000-8000-000000000003",
+      "name": "Descargar feeds",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        180,
+        300
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Node: \"Preparar contexto\"  ·  Code (Run Once for All Items)\n//\n// Parsea los feeds descargados, se queda con lo publicado en las últimas horas,\n// elimina lo ya enviado en días anteriores, y construye el cuerpo de la llamada\n// a la API de Claude. Aquí está toda la configuración editable del brief.\n\nconst CONFIG = {\n  // A quién se envía. Varios destinatarios separados por coma.\n  destinatario: 'andres@coldcultureworldwide.com',\n  remitente_nombre: 'Brief Cold Culture',\n  zona: 'Europe/Madrid',\n\n  // Modelo. Si lo cambias a un modelo anterior a la familia 4.6,\n  // borra también `output_config` en el cuerpo (se rechaza con 400).\n  modelo: 'claude-opus-5',\n  esfuerzo: 'medium',\n\n  // Cuántas horas hacia atrás se miran. 30 en vez de 24 para que una ejecución\n  // que falle o llegue tarde no deje un agujero de noticias.\n  ventana_horas: 30,\n\n  // Techo de artículos que van al modelo por categoría, ya ordenados por\n  // relevancia. Subirlo cuesta tokens y no mejora el brief.\n  max_por_categoria: 25,\n\n  // Cuántos enlaces recuerda para no repetirse. ~5 días de histórico.\n  max_memoria: 600,\n};\n\n// ---------------------------------------------------------------- utilidades\n\nconst limpiar = (s = '') =>\n  String(s)\n    .replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')\n    .replace(/<script[\\s\\S]*?<\\/script>/gi, ' ')\n    .replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')\n    .replace(/<[^>]+>/g, ' ')\n    .replace(/&nbsp;/gi, ' ')\n    .replace(/&#(\\d+);/g, (_, n) => String.fromCharCode(Number(n)))\n    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)))\n    .replace(/&quot;/gi, '\"')\n    .replace(/&apos;|&#39;/gi, \"'\")\n    .replace(/&lt;/gi, '<')\n    .replace(/&gt;/gi, '>')\n    .replace(/&amp;/gi, '&')\n    .replace(/\\s+/g, ' ')\n    .trim();\n\nconst etiqueta = (xml, nombre) => {\n  const m = xml.match(new RegExp(`<${nombre}[^>]*>([\\\\s\\\\S]*?)</${nombre}>`, 'i'));\n  return m ? limpiar(m[1]) : '';\n};\n\n// RSS usa <link>url</link>; Atom usa <link href=\"url\"/>.\nconst enlace = (xml) => {\n  const rss = xml.match(/<link[^>]*>([\\s\\S]*?)<\\/link>/i);\n  if (rss && rss[1].trim()) return limpiar(rss[1]);\n  const atom = xml.match(/<link[^>]*href=[\"']([^\"']+)[\"']/i);\n  return atom ? limpiar(atom[1]) : '';\n};\n\nconst fechaDe = (xml) => {\n  for (const t of ['pubDate', 'published', 'updated', 'dc:date']) {\n    const v = etiqueta(xml, t);\n    if (!v) continue;\n    const d = new Date(v);\n    if (!Number.isNaN(d.getTime())) return d;\n  }\n  return null;\n};\n\nconst entradas = (xml) => {\n  const out = [];\n  const re = /<(item|entry)\\b[\\s\\S]*?<\\/\\1>/gi;\n  let m;\n  while ((m = re.exec(xml)) !== null) out.push(m[0]);\n  return out;\n};\n\n// Google News añade \" - Editor\" al título; molesta para deduplicar.\nconst tituloLimpio = (t) => t.replace(/\\s+[-–—]\\s+[^-–—]{2,40}$/, '').trim();\n\nconst clave = (t) =>\n  tituloLimpio(t)\n    .toLowerCase()\n    .normalize('NFD')\n    .replace(/[\\u0300-\\u036f]/g, '')\n    .replace(/[^a-z0-9 ]/g, '')\n    .split(' ')\n    .filter(Boolean)\n    .slice(0, 9)\n    .join(' ');\n\n// ------------------------------------------------------------------- proceso\n\nconst fuentes = $('Fuentes').all().map((i) => i.json);\nconst respuestas = $input.all();\nconst ahora = Date.now();\nconst limite = ahora - CONFIG.ventana_horas * 3600 * 1000;\n\nconst memoria = $getWorkflowStaticData('global');\nif (!Array.isArray(memoria.enviados)) memoria.enviados = [];\nconst yaEnviado = new Set(memoria.enviados);\n\nconst salud = [];\nconst vistos = new Set();\nconst porCategoria = { moda: [], supply: [], ia: [], street: [] };\n\nfor (let i = 0; i < fuentes.length; i++) {\n  const fuente = fuentes[i];\n  const cuerpo = respuestas[i]?.json?.data;\n  const fallo = respuestas[i]?.json?.error;\n\n  // Una página de error HTML no es un feed: sin raíz <rss>/<feed>/<rdf:RDF> se descarta.\n  const esFeed = typeof cuerpo === 'string' && /<(rss|feed|rdf:RDF)\\b/i.test(cuerpo);\n  if (fallo || !esFeed) {\n    salud.push({ nombre: fuente.nombre, ok: false, n: 0 });\n    continue;\n  }\n\n  const brutas = entradas(cuerpo);\n  let usados = 0;\n\n  for (const e of brutas) {\n    const titulo = etiqueta(e, 'title');\n    const url = enlace(e);\n    if (!titulo || !url || titulo.length < 15) continue;\n\n    const fecha = fechaDe(e);\n    if (!fecha || fecha.getTime() < limite || fecha.getTime() > ahora + 6 * 3600 * 1000) continue;\n\n    const k = clave(titulo);\n    if (!k || vistos.has(k) || yaEnviado.has(k)) continue;\n    vistos.add(k);\n\n    const desc =\n      etiqueta(e, 'description') ||\n      etiqueta(e, 'summary') ||\n      etiqueta(e, 'content:encoded') ||\n      etiqueta(e, 'content');\n\n    (porCategoria[fuente.categoria] ||= []).push({\n      t: tituloLimpio(titulo).slice(0, 200),\n      u: url,\n      f: fuente.nombre.startsWith('Google News') ? 'Google News' : fuente.nombre,\n      d: desc.slice(0, 320),\n      ts: fecha.getTime(),\n      p: fuente.peso,\n    });\n    usados++;\n  }\n\n  salud.push({ nombre: fuente.nombre, ok: true, n: usados });\n}\n\n// Orden: primero peso de la fuente, después recencia. Y recorte por categoría.\nlet total = 0;\nconst clavesNuevas = [];\nfor (const cat of Object.keys(porCategoria)) {\n  porCategoria[cat].sort((a, b) => b.p - a.p || b.ts - a.ts);\n  porCategoria[cat] = porCategoria[cat].slice(0, CONFIG.max_por_categoria);\n  total += porCategoria[cat].length;\n  for (const a of porCategoria[cat]) clavesNuevas.push(clave(a.t));\n}\n\nmemoria.enviados = [...memoria.enviados, ...clavesNuevas].slice(-CONFIG.max_memoria);\n\n// ------------------------------------------------------------------- prompt\n\nconst fechaLarga = new Intl.DateTimeFormat('es-ES', {\n  weekday: 'long',\n  day: 'numeric',\n  month: 'long',\n  year: 'numeric',\n  timeZone: CONFIG.zona,\n}).format(new Date(ahora));\n\nconst fechaCorta = new Intl.DateTimeFormat('es-ES', {\n  weekday: 'short',\n  day: 'numeric',\n  month: 'short',\n  timeZone: CONFIG.zona,\n}).format(new Date(ahora));\n\nconst SYSTEM = `Eres el analista de negocio de Cold Culture Group, un grupo español de moda streetwear.\n\nCONTEXTO DEL NEGOCIO\n- Streetwear DTC, vende sobre todo en España y resto de la UE. Facturación del orden de 10,9 M€ por trimestre, ~130.000 pedidos, AOV real ~74 €, margen bruto ~54%.\n- Stack: Shopify Plus (con expansion stores), Klaviyo, Triple Whale, Meta/TikTok/Google Ads, 3PL externo.\n- Importa producto de Asia, Portugal y Turquía. Le afectan aranceles, aduanas, fletes, huelgas de transporte y normativa textil de la UE.\n- Está montando una segunda marca de nicho, así que le interesan movimientos de marcas emergentes y de nicho, no solo de los gigantes.\n\nTU TRABAJO\nConvertir el material de abajo en un brief que se lee en tres minutos mientras se desayuna. Señal, no ruido.\n\nREGLAS\n1. Usa ÚNICAMENTE los artículos que te doy. No añadas nada de tu conocimiento previo. No inventes cifras, fechas ni titulares.\n2. Copia las URLs literalmente, sin modificarlas.\n3. Cada entrada lleva un \"porqué\" concreto para Cold Culture: qué cambia, qué habría que mirar o decidir. Nada de \"es relevante para el sector\". Si no sabes decir por qué le importa a Cold, la noticia no entra.\n4. Descarta: notas de prensa sin contenido, listículos, guías de compra, refritos, y lanzamientos de producto sin ángulo de negocio.\n5. En \"Cadena de suministro, transporte y política\" filtra duro: solo entra lo que plausiblemente toque costes, plazos, aduanas o normativa de una marca de ropa española que importa. La geopolítica genérica no entra.\n6. En \"IA\" prioriza herramientas y lanzamientos utilizables ya, y di para qué los usaría Cold en concreto (creatividades de paid, fichas de producto, atención al cliente, previsión de stock, análisis de datos). Los papers y el ruido de valoraciones no entran.\n7. Si una categoría no tiene nada que merezca la pena hoy, devuelve su lista vacía. Un brief corto y verdadero vale más que uno largo y relleno. No rellenes por rellenar.\n8. Español de España, directo, sin lenguaje corporativo. Titulares en minúscula salvo nombres propios.\n\nFORMATO DE SALIDA\nResponde SOLO con un objeto JSON válido, sin texto antes ni después, sin bloques de código. Esquema exacto:\n{\n  \"titular\": \"una frase con lo más importante del día, máx 90 caracteres\",\n  \"top\": [{\"t\": \"titular corto\", \"porque\": \"una frase\"}],\n  \"secciones\": [\n    {\"clave\": \"moda\",   \"items\": [{\"t\": \"...\", \"u\": \"https://...\", \"f\": \"fuente\", \"porque\": \"...\"}]},\n    {\"clave\": \"supply\", \"items\": []},\n    {\"clave\": \"ia\",     \"items\": []},\n    {\"clave\": \"street\", \"items\": []}\n  ],\n  \"accion\": \"una sola acción concreta para hoy, o cadena vacía si hoy no hay ninguna que lo merezca\"\n}\n\"top\": máximo 3 entradas, lo verdaderamente importante. Puede repetir noticias que también aparecen en las secciones.\n\"items\": entre 0 y 6 por sección. \"porque\": máximo 220 caracteres.\nIncluye siempre las cuatro secciones en ese orden, aunque alguna vaya vacía.`;\n\nconst bloque = (cat) =>\n  porCategoria[cat]\n    .map((a, n) => `[${n + 1}] ${a.t}\\nfuente: ${a.f} | url: ${a.u}\\n${a.d}`)\n    .join('\\n\\n') || '(sin artículos hoy)';\n\nconst USER = `Fecha: ${fechaLarga}.\n\n=== MODA / NEGOCIO ===\n${bloque('moda')}\n\n=== CADENA DE SUMINISTRO, TRANSPORTE Y POLÍTICA ===\n${bloque('supply')}\n\n=== IA: LANZAMIENTOS Y HERRAMIENTAS ===\n${bloque('ia')}\n\n=== STREETWEAR Y CULTURA ===\n${bloque('street')}`;\n\nreturn [\n  {\n    json: {\n      config: CONFIG,\n      fecha_larga: fechaLarga,\n      fecha_corta: fechaCorta,\n      total,\n      salud,\n      fuentes_ok: salud.filter((s) => s.ok).length,\n      fuentes_total: salud.length,\n      articulos: porCategoria,\n      cuerpo: {\n        model: CONFIG.modelo,\n        max_tokens: 16000,\n        output_config: { effort: CONFIG.esfuerzo },\n        system: SYSTEM,\n        messages: [{ role: 'user', content: USER }],\n      },\n    },\n  },\n];\n"
+      },
+      "id": "a1000000-0000-4000-8000-000000000004",
+      "name": "Preparar contexto",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.cuerpo) }}",
+        "options": {
+          "timeout": 300000,
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "a1000000-0000-4000-8000-000000000005",
+      "name": "Redactar brief (Claude)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        620,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Node: \"Construir email\"  ·  Code (Run Once for All Items)\n//\n// Convierte la respuesta del modelo en el HTML del correo. Si la llamada falló\n// o el JSON no se puede leer, cae a un resumen plano con los titulares crudos:\n// el brief sale igualmente, aunque sea sin curar.\n\nconst ctx = $('Preparar contexto').first().json;\nconst respuesta = $input.first().json ?? {};\n\nconst SECCIONES = [\n  { clave: 'moda',   titulo: 'Moda / negocio',                          color: '#a8451a' },\n  { clave: 'supply', titulo: 'Suministro, transporte y política',       color: '#1b5390' },\n  { clave: 'ia',     titulo: 'IA: lanzamientos y herramientas',         color: '#5b2b96' },\n  { clave: 'street', titulo: 'Streetwear y cultura',                    color: '#1d7a46' },\n];\n\n// ------------------------------------------------------- leer lo que devolvió\n\nconst textoModelo = Array.isArray(respuesta.content)\n  ? respuesta.content.filter((b) => b?.type === 'text').map((b) => b.text).join('\\n').trim()\n  : '';\n\nlet brief = null;\nlet degradado = '';\n\nif (respuesta.error || !textoModelo) {\n  degradado = respuesta.error?.message || respuesta.error?.type || 'la API no devolvió texto';\n} else {\n  const sinVallas = textoModelo.replace(/^```(?:json)?\\s*/i, '').replace(/```\\s*$/i, '').trim();\n  const ini = sinVallas.indexOf('{');\n  const fin = sinVallas.lastIndexOf('}');\n  try {\n    brief = JSON.parse(ini >= 0 && fin > ini ? sinVallas.slice(ini, fin + 1) : sinVallas);\n  } catch (e) {\n    degradado = `no se pudo interpretar la respuesta del modelo (${e.message})`;\n  }\n}\n\n// Modo degradado: titulares crudos, sin análisis, para no perder el día.\nif (!brief) {\n  brief = {\n    titular: 'Brief sin curar — revisa la ejecución en n8n',\n    top: [],\n    accion: '',\n    secciones: SECCIONES.map((s) => ({\n      clave: s.clave,\n      items: (ctx.articulos?.[s.clave] ?? []).slice(0, 6).map((a) => ({\n        t: a.t, u: a.u, f: a.f, porque: '',\n      })),\n    })),\n  };\n}\n\n// ------------------------------------------------------------------- helpers\n\nconst esc = (s = '') =>\n  String(s)\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;')\n    .replace(/\"/g, '&quot;');\n\nconst url = (u = '') => (/^https?:\\/\\//i.test(u) ? esc(u) : '');\n\nconst itemsDe = (clave) => {\n  const s = (brief.secciones ?? []).find((x) => x.clave === clave);\n  return Array.isArray(s?.items) ? s.items : [];\n};\n\n// ---------------------------------------------------------------------- HTML\n\nconst F = \"-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif\";\n\nconst bloqueTop = () => {\n  const top = (brief.top ?? []).slice(0, 3);\n  if (!top.length) return '';\n  const filas = top\n    .map(\n      (x, i) => `\n      <tr>\n        <td valign=\"top\" style=\"padding:0 12px 12px 0;font:700 15px/1.5 ${F};color:#c0392b;width:22px;\">${i + 1}</td>\n        <td valign=\"top\" style=\"padding:0 0 12px 0;font:15px/1.5 ${F};color:#111;\">\n          <strong style=\"font-weight:600;\">${esc(x.t ?? '')}</strong>${\n            x.porque ? `<br><span style=\"color:#5b5b5b;font-size:14px;\">${esc(x.porque)}</span>` : ''\n          }\n        </td>\n      </tr>`,\n    )\n    .join('');\n  return `\n  <tr><td style=\"padding:0 28px 4px;\">\n    <div style=\"font:600 11px/1 ${F};letter-spacing:.11em;text-transform:uppercase;color:#8a8a8a;padding-bottom:14px;\">Lo que importa hoy</div>\n    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\">${filas}</table>\n  </td></tr>\n  <tr><td style=\"padding:12px 28px 0;\"><div style=\"border-top:1px solid #eceae5;\"></div></td></tr>`;\n};\n\nconst bloqueSeccion = (s) => {\n  const items = itemsDe(s.clave);\n  if (!items.length) return '';\n  const filas = items\n    .map((it) => {\n      const u = url(it.u);\n      const titulo = esc(it.t ?? '');\n      const enlazado = u\n        ? `<a href=\"${u}\" style=\"color:#111;text-decoration:none;border-bottom:1px solid #d9d6cf;\">${titulo}</a>`\n        : titulo;\n      return `\n      <tr><td style=\"padding:0 0 16px 0;font:15px/1.5 ${F};color:#111;\">\n        <div style=\"font-weight:600;\">${enlazado}</div>\n        ${it.porque ? `<div style=\"color:#5b5b5b;font-size:14px;padding-top:3px;\">${esc(it.porque)}</div>` : ''}\n        ${it.f ? `<div style=\"color:#9a9a9a;font-size:12px;padding-top:4px;\">${esc(it.f)}</div>` : ''}\n      </td></tr>`;\n    })\n    .join('');\n  return `\n  <tr><td style=\"padding:26px 28px 0;\">\n    <div style=\"font:600 11px/1 ${F};letter-spacing:.11em;text-transform:uppercase;color:${s.color};padding-bottom:14px;\">${esc(s.titulo)}</div>\n    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\">${filas}</table>\n  </td></tr>`;\n};\n\nconst cuerpoSecciones = SECCIONES.map(bloqueSeccion).join('');\nconst vacias = SECCIONES.filter((s) => !itemsDe(s.clave).length).map((s) => s.titulo);\n\nconst bloqueAccion = () =>\n  brief.accion\n    ? `\n  <tr><td style=\"padding:26px 28px 0;\">\n    <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" style=\"background:#faf7f0;border-left:3px solid #c9a227;\">\n      <tr><td style=\"padding:14px 16px;font:15px/1.5 ${F};color:#111;\">\n        <span style=\"font:600 11px/1 ${F};letter-spacing:.11em;text-transform:uppercase;color:#8a7a2a;\">Acción de hoy</span><br>\n        <span style=\"display:inline-block;padding-top:6px;\">${esc(brief.accion)}</span>\n      </td></tr>\n    </table>\n  </td></tr>`\n    : '';\n\nconst avisos = [];\nif (degradado) avisos.push(`Modo degradado: ${esc(degradado)}.`);\nif (ctx.fuentes_ok < ctx.fuentes_total) {\n  const caidas = (ctx.salud ?? []).filter((s) => !s.ok).map((s) => s.nombre);\n  avisos.push(`${caidas.length} fuentes sin responder: ${esc(caidas.join(', '))}.`);\n}\nif (vacias.length) avisos.push(`Sin nada reseñable en: ${esc(vacias.join(', '))}.`);\n\nconst html = `<!doctype html>\n<html lang=\"es\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<meta name=\"color-scheme\" content=\"light\">\n<title>Brief Cold Culture</title></head>\n<body style=\"margin:0;padding:0;background:#f2f1ee;\">\n<div style=\"display:none;max-height:0;overflow:hidden;opacity:0;\">${esc(brief.titular ?? '')}</div>\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\" style=\"background:#f2f1ee;\">\n<tr><td align=\"center\" style=\"padding:24px 12px;\">\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"640\" style=\"max-width:640px;width:100%;background:#ffffff;border:1px solid #e6e4df;\">\n\n  <tr><td style=\"background:#111111;padding:20px 28px;\">\n    <div style=\"font:700 13px/1 ${F};letter-spacing:.16em;color:#ffffff;\">BRIEF COLD CULTURE</div>\n    <div style=\"font:13px/1 ${F};color:#9b9b9b;padding-top:7px;\">${esc(ctx.fecha_larga ?? '')}</div>\n  </td></tr>\n\n  <tr><td style=\"padding:26px 28px 20px;\">\n    <div style=\"font:600 21px/1.35 ${F};color:#111;\">${esc(brief.titular ?? '')}</div>\n  </td></tr>\n\n  ${bloqueTop()}\n  ${cuerpoSecciones}\n  ${bloqueAccion()}\n\n  <tr><td style=\"padding:28px 28px 22px;\">\n    <div style=\"border-top:1px solid #eceae5;padding-top:14px;font:12px/1.6 ${F};color:#9a9a9a;\">\n      ${ctx.total} artículos de ${ctx.fuentes_ok}/${ctx.fuentes_total} fuentes en las últimas ${ctx.config?.ventana_horas ?? 30} h.\n      ${avisos.length ? `<br>${avisos.join('<br>')}` : ''}\n    </div>\n  </td></tr>\n\n</table>\n</td></tr></table>\n</body></html>`;\n\nconst texto = [\n  `BRIEF COLD CULTURE — ${ctx.fecha_larga}`,\n  '',\n  brief.titular ?? '',\n  '',\n  ...SECCIONES.flatMap((s) => {\n    const items = itemsDe(s.clave);\n    if (!items.length) return [];\n    return [\n      s.titulo.toUpperCase(),\n      ...items.map((it) => `- ${it.t}${it.porque ? ` — ${it.porque}` : ''}\\n  ${it.u}`),\n      '',\n    ];\n  }),\n  brief.accion ? `ACCIÓN DE HOY: ${brief.accion}` : '',\n].join('\\n');\n\nconst titularCorto = String(brief.titular ?? '').slice(0, 90);\n\nreturn [\n  {\n    json: {\n      para: ctx.config.destinatario,\n      asunto: `Brief Cold · ${ctx.fecha_corta}${titularCorto ? ` · ${titularCorto}` : ''}`,\n      html,\n      texto,\n      degradado: Boolean(degradado),\n    },\n  },\n];\n"
+      },
+      "id": "a1000000-0000-4000-8000-000000000006",
+      "name": "Construir email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.para }}",
+        "subject": "={{ $json.asunto }}",
+        "emailType": "html",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "a1000000-0000-4000-8000-000000000007",
+      "name": "Enviar (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1060,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "brief@coldcultureworldwide.com",
+        "toEmail": "={{ $json.para }}",
+        "subject": "={{ $json.asunto }}",
+        "emailFormat": "html",
+        "html": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000008",
+      "name": "Enviar (SMTP alternativo)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1060,
+        400
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "content": "## Brief diario — Cold Culture\n\nSale cada mañana a las **07:00 (Europe/Madrid)** con moda/negocio, suministro y política,\nIA y streetwear.\n\n### Antes de activarlo\n1. **Credencial `Header Auth`** para el nodo *Redactar brief*: nombre `x-api-key`, valor tu API key de Anthropic.\n2. **Credencial Gmail OAuth2** en *Enviar (Gmail)*. Si prefieres SMTP: activa el nodo alternativo y desactiva el de Gmail.\n3. Comprueba la **zona horaria** del workflow (Settings → Timezone = `Europe/Madrid`).\n4. Ejecuta primero **Verificar fuentes** para descartar feeds caídos.\n\n### Qué se toca y dónde\n- Destinatario, modelo y ventana de horas → nodo **Preparar contexto**, objeto `CONFIG` arriba del todo.\n- Fuentes → `automations/n8n/fuentes.json` en el repo + `node automations/n8n/build.mjs` + reimportar.\n\n> El nodo *Preparar contexto* recuerda los titulares ya enviados (workflow static data),\n> así que no repite noticias de un día para otro. Esa memoria solo se guarda en\n> ejecuciones de producción, no al pulsar \"Test workflow\".",
+        "width": 700,
+        "height": 340,
+        "color": 4
+      },
+      "id": "b1000000-0000-4000-8000-000000000001",
+      "name": "Instrucciones",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -260,
+        -100
+      ]
+    }
+  ],
+  "connections": {
+    "Cada día a las 07:00": {
+      "main": [
+        [
+          {
+            "node": "Fuentes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fuentes": {
+      "main": [
+        [
+          {
+            "node": "Descargar feeds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Descargar feeds": {
+      "main": [
+        [
+          {
+            "node": "Preparar contexto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar contexto": {
+      "main": [
+        [
+          {
+            "node": "Redactar brief (Claude)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redactar brief (Claude)": {
+      "main": [
+        [
+          {
+            "node": "Construir email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Construir email": {
+      "main": [
+        [
+          {
+            "node": "Enviar (Gmail)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Enviar (SMTP alternativo)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Madrid",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveExecutionProgress": true
+  },
+  "pinData": {}
+}

@@ -178,23 +178,37 @@ lo único que se puede hacer es escribirle a Andrés.
 
 ### Lo que enseñó la ejecución de prueba (23 ago)
 
-Se lanzó a mano para comprobar que la rutina funciona. Resultado: **se ejecutó y produjo
-trabajo (13 min, 243k tokens de salida, 9,16 $), pero la cortó el límite de uso de siete días
-de la cuenta y no llegó a guardar nada** — la rama `informes-concursales` no se creó.
+Se lanzó a mano para comprobar que la rutina funciona. Se ejecutó y produjo trabajo (13 min,
+9,16 $), pero la cortó el límite de uso de siete días de la cuenta y no llegó a guardar nada:
+la rama `informes-concursales` no se creó.
 
-Tres cambios salieron de ahí, todos ya aplicados al prompt de la rutina:
+El desglose del gasto explica lo demás:
 
-1. **Guardar antes de investigar.** El informe se crea, commitea y empuja vacío al principio,
-   y se reescribe al final. Antes el archivo era el último paso, así que una sesión cortada se
-   perdía entera. Ahora una ejecución que muera a mitad deja al menos constancia.
-2. **Alcance acotado y rotatorio** (arriba). Cuatro países por ejecución en vez de nueve.
-3. **Presupuesto explícito de 25 minutos** de investigación, y máximo dos intentos por
-   registro bloqueado. Y el cruce razón social → marca solo con los candidatos que ya pintan
-   bien: es lo que más tiempo consume.
+| | Tokens | Coste | |
+|---|---:|---:|---|
+| Entrada | 2.262.415 | 4,52 $ | 49% |
+| Salida | 243.630 | 2,44 $ | 27% |
+| Escritura de caché | 532.758 | 1,33 $ | 15% |
+| Lectura de caché | 7.114.508 | 1,42 $ | 16% |
 
-**Coste a vigilar:** ~9 $ por ejecución en la prueba sin acotar. Con el alcance rotatorio
-debería bajar bastante, pero conviene mirar la segunda ejecución real antes de darlo por
-bueno. Sale de la misma cuota que el uso propio de Claude.
+**41 tokens de entrada por cada uno de salida.** No gastó pensando ni escribiendo: gastó
+leyendo. Cada página de registro que abre se queda en el contexto y se reenvía entera en cada
+turno posterior, así que el coste crece con el cuadrado de la investigación.
 
-El cron va en UTC: en invierno (CET) el disparo se adelanta a las 05:31 hora española. Si
-molesta, cambiar a `30 5 * * 5` entre octubre y marzo.
+Cuatro cambios, todos ya aplicados al prompt de la rutina:
+
+1. **Un subagente por país, los cuatro en paralelo.** Cada uno abre su registro y devuelve
+   solo una lista compacta de candidatos, nunca HTML ni el texto de los edictos. Las páginas
+   se quedan en el contexto del subagente y mueren con él. Este es el cambio que de verdad
+   ataca el 41 a 1; el hilo principal solo reparte, cruza marcas y escribe.
+2. **Guardar antes de investigar.** El informe se crea, commitea y empuja vacío al principio y
+   se reescribe al final. Antes el archivo era el último paso, así que una sesión cortada se
+   perdía entera.
+3. **Alcance acotado y rotatorio** (ver arriba): cuatro países por ejecución en vez de nueve.
+4. **Presupuesto de 25 minutos**, máximo dos intentos por registro bloqueado, y el cruce razón
+   social → marca solo con los candidatos que ya pintan bien.
+
+**Coste a vigilar:** 9,16 $ en la prueba sin acotar. Con subagentes y cuatro países debería
+bajar bastante, pero no está comprobado: hay que mirar la factura de la primera ejecución
+real del viernes. Sale de la misma cuota que el uso propio de Claude.
+

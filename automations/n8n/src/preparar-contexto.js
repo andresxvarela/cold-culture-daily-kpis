@@ -104,7 +104,11 @@ const yaEnviado = new Set(memoria.enviados);
 
 const salud = [];
 const vistos = new Set();
-const porCategoria = { moda: [], supply: [], ia: [], street: [] };
+const porCategoria = { moda: [], supply: [], ia: [], street: [], oportunidades: [] };
+
+// El nodo Fuentes solo emite búsquedas de 'oportunidades' los viernes, así que
+// preguntárselo a él evita que los dos nodos discrepen sobre qué día es.
+const esViernes = fuentes.some((f) => f.categoria === 'oportunidades');
 
 for (let i = 0; i < fuentes.length; i++) {
   const fuente = fuentes[i];
@@ -153,6 +157,22 @@ for (let i = 0; i < fuentes.length; i++) {
   salud.push({ nombre: fuente.nombre, ok: true, n: usados });
 }
 
+// Los viernes, una noticia de concurso que haya entrado por Modaes o por
+// cualquier otro feed se mueve a la sección de oportunidades, que es donde toca.
+const RE_CONCURSO =
+  /concurso de acreedores|preconcurso|unidad productiva|ley concursal|administraci[oó]n concursal|insolvenc|quiebra|liquidaci[oó]n judicial|suspensi[oó]n de pagos|\benters? administration\b|\bbankrupt/i;
+
+if (esViernes) {
+  for (const cat of ['moda', 'supply', 'street']) {
+    const quedan = [];
+    for (const a of porCategoria[cat]) {
+      if (RE_CONCURSO.test(`${a.t} ${a.d}`)) porCategoria.oportunidades.push(a);
+      else quedan.push(a);
+    }
+    porCategoria[cat] = quedan;
+  }
+}
+
 // Orden: primero peso de la fuente, después recencia. Y recorte por categoría.
 let total = 0;
 const clavesNuevas = [];
@@ -196,29 +216,38 @@ Convertir el material de abajo en un brief que se lee en tres minutos mientras s
 REGLAS
 1. Usa ÚNICAMENTE los artículos que te doy. No añadas nada de tu conocimiento previo. No inventes cifras, fechas ni titulares.
 2. Copia las URLs literalmente, sin modificarlas.
-3. Cada entrada lleva un "porqué" concreto para Cold Culture: qué cambia, qué habría que mirar o decidir. Nada de "es relevante para el sector". Si no sabes decir por qué le importa a Cold, la noticia no entra.
+3. Cada entrada lleva un "porqué" concreto para Cold Culture: qué cambia, qué habría que mirar o decidir. Nada de "es relevante para el sector".
 4. Descarta: notas de prensa sin contenido, listículos, guías de compra, refritos, y lanzamientos de producto sin ángulo de negocio.
 5. En "Cadena de suministro, transporte y política" filtra duro: solo entra lo que plausiblemente toque costes, plazos, aduanas o normativa de una marca de ropa española que importa. La geopolítica genérica no entra.
 6. En "IA" prioriza herramientas y lanzamientos utilizables ya, y di para qué los usaría Cold en concreto (creatividades de paid, fichas de producto, atención al cliente, previsión de stock, análisis de datos). Los papers y el ruido de valoraciones no entran.
-7. Si una categoría no tiene nada que merezca la pena hoy, devuelve su lista vacía. Un brief corto y verdadero vale más que uno largo y relleno. No rellenes por rellenar.
+7. Cada sección lleva un MÍNIMO de 3 entradas y un máximo de 6. Si no encuentras 3 que superen el listón, baja el listón y coge las mejores que queden del material de esa sección: prefiero tres noticias flojas a una sección vacía. Lo que no puedes hacer nunca es inventarte una noticia, ni moverla de la sección en la que te la doy. Si el material de una sección trae menos de 3 artículos en total, devuelve todos los que haya.
 8. Español de España, directo, sin lenguaje corporativo. Titulares en minúscula salvo nombres propios.
-
+${esViernes ? `
+SECCIÓN DE LOS VIERNES: OPORTUNIDADES
+Hoy es viernes, así que el brief lleva una sección más, y va la primera. Objetivo: detectar empresas o marcas en dificultades que Cold Culture pudiera comprar.
+- Entra: concurso de acreedores, preconcurso, liquidación, venta de unidad productiva, subasta concursal, administración concursal, quiebra o insolvencia. España primero; resto de la UE si el encaje es evidente.
+- Prioriza por encaje con Cold, no por tamaño: marcas de ropa, calzado y complementos con comunidad o nombre reconocible; fábricas de confección, punto y estampación; talleres y proveedores; retail de moda con tiendas o stock aprovechable. Un concurso grande de una empresa que no tiene nada que ver con moda no entra.
+- El "porque" de esta sección dice tres cosas en una frase: qué es la empresa, en qué fase procesal está, y qué compraría Cold ahí (marca, catálogo, comunidad, fábrica, tiendas, stock, equipo) — o por qué no merece la pena.
+- Si el artículo menciona plazos o fechas de presentación de ofertas, dilo. En las ventas de unidad productiva se cuenta por semanas, no por meses.
+- No inventes nombres, cifras ni fases procesales. Si el artículo no dice en qué fase está el concurso, no lo supongas.
+- ESTA sección es la única que puede quedarse por debajo de 3 entradas, e incluso vacía, si no hay candidatos con encaje real. Aquí prefiero vacío a ruido: una lista de concursos irrelevantes hace que dejes de abrir el correo los viernes.
+` : ''}
 FORMATO DE SALIDA
 Responde SOLO con un objeto JSON válido, sin texto antes ni después, sin bloques de código. Esquema exacto:
 {
   "titular": "una frase con lo más importante del día, máx 90 caracteres",
   "top": [{"t": "titular corto", "porque": "una frase"}],
   "secciones": [
-    {"clave": "moda",   "items": [{"t": "...", "u": "https://...", "f": "fuente", "porque": "..."}]},
+${esViernes ? `    {"clave": "oportunidades", "items": [{"t": "...", "u": "https://...", "f": "fuente", "porque": "..."}]},\n` : ''}    {"clave": "moda",   "items": [{"t": "...", "u": "https://...", "f": "fuente", "porque": "..."}]},
     {"clave": "supply", "items": []},
     {"clave": "ia",     "items": []},
     {"clave": "street", "items": []}
   ],
   "accion": "una sola acción concreta para hoy, o cadena vacía si hoy no hay ninguna que lo merezca"
 }
-"top": máximo 3 entradas, lo verdaderamente importante. Puede repetir noticias que también aparecen en las secciones.
-"items": entre 0 y 6 por sección. "porque": máximo 220 caracteres.
-Incluye siempre las cuatro secciones en ese orden, aunque alguna vaya vacía.`;
+"top": máximo 3 entradas, lo verdaderamente importante${esViernes ? '; si hoy hay una oportunidad con encaje real, va aquí arriba' : ''}. Puede repetir noticias que también aparecen en las secciones.
+"items": de 3 a 6 por sección${esViernes ? ', salvo "oportunidades", que puede ir vacía' : ''}. "porque": máximo 220 caracteres.
+Incluye siempre ${esViernes ? 'las cinco secciones' : 'las cuatro secciones'} en ese orden.`;
 
 const bloque = (cat) =>
   porCategoria[cat]
@@ -226,7 +255,7 @@ const bloque = (cat) =>
     .join('\n\n') || '(sin artículos hoy)';
 
 const USER = `Fecha: ${fechaLarga}.
-
+${esViernes ? `\n=== OPORTUNIDADES: CONCURSO DE ACREEDORES (sección de los viernes) ===\n${bloque('oportunidades')}\n` : ''}
 === MODA / NEGOCIO ===
 ${bloque('moda')}
 
@@ -237,7 +266,14 @@ ${bloque('supply')}
 ${bloque('ia')}
 
 === STREETWEAR Y CULTURA ===
-${bloque('street')}`;
+${bloque('street')}${
+  esViernes
+    ? `
+
+=== OPORTUNIDADES: CONCURSO DE ACREEDORES (solo viernes) ===
+${bloque('oportunidades')}`
+    : ''
+}`;
 
 return [
   {
@@ -246,6 +282,7 @@ return [
       fecha_larga: fechaLarga,
       fecha_corta: fechaCorta,
       total,
+      es_viernes: esViernes,
       salud,
       fuentes_ok: salud.filter((s) => s.ok).length,
       fuentes_total: salud.length,

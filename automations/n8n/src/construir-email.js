@@ -7,23 +7,12 @@
 const ctx = $('Preparar contexto').first().json;
 const respuesta = $input.first().json ?? {};
 
-const BASE = [
-  { clave: 'moda',   titulo: 'Moda / negocio',                    color: '#a8451a' },
-  { clave: 'supply', titulo: 'Suministro, transporte y política', color: '#1b5390' },
-  { clave: 'ia',     titulo: 'IA: lanzamientos y herramientas',   color: '#5b2b96' },
-  { clave: 'street', titulo: 'Streetwear y cultura',              color: '#1d7a46' },
+const SECCIONES = [
+  { clave: 'moda',   titulo: 'Moda / negocio',                          color: '#a8451a' },
+  { clave: 'supply', titulo: 'Suministro, transporte y política',       color: '#1b5390' },
+  { clave: 'ia',     titulo: 'IA: lanzamientos y herramientas',         color: '#5b2b96' },
+  { clave: 'street', titulo: 'Streetwear y cultura',                    color: '#1d7a46' },
 ];
-
-// Los viernes la sección de oportunidades va la primera y con caja propia:
-// es lo único del correo sobre lo que se puede actuar comprando algo.
-const VIERNES = {
-  clave: 'oportunidades',
-  titulo: 'Oportunidades · concurso de acreedores',
-  color: '#8a5a00',
-  destacada: true,
-};
-
-const SECCIONES = ctx.es_viernes ? [VIERNES, ...BASE] : BASE;
 
 // ------------------------------------------------------- leer lo que devolvió
 
@@ -124,30 +113,15 @@ const bloqueSeccion = (s) => {
       </td></tr>`;
     })
     .join('');
-  const cabecera = `<div style="font:600 11px/1 ${F};letter-spacing:.11em;text-transform:uppercase;color:${s.color};padding-bottom:14px;">${esc(s.titulo)}</div>`;
-
-  if (s.destacada) {
-    return `
-  <tr><td style="padding:26px 28px 0;">
-    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#fbf8f1;border:1px solid #ece2cc;">
-      <tr><td style="padding:18px 18px 4px;">
-        ${cabecera}
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">${filas}</table>
-      </td></tr>
-    </table>
-  </td></tr>`;
-  }
-
   return `
   <tr><td style="padding:26px 28px 0;">
-    ${cabecera}
+    <div style="font:600 11px/1 ${F};letter-spacing:.11em;text-transform:uppercase;color:${s.color};padding-bottom:14px;">${esc(s.titulo)}</div>
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">${filas}</table>
   </td></tr>`;
 };
 
 const cuerpoSecciones = SECCIONES.map(bloqueSeccion).join('');
-const vacias = SECCIONES.filter((s) => !s.destacada && !itemsDe(s.clave).length).map((s) => s.titulo);
-const sinOportunidades = Boolean(ctx.es_viernes) && !itemsDe('oportunidades').length;
+const vacias = SECCIONES.filter((s) => !itemsDe(s.clave).length).map((s) => s.titulo);
 
 const bloqueAccion = () =>
   brief.accion
@@ -169,7 +143,6 @@ if (ctx.fuentes_ok < ctx.fuentes_total) {
   avisos.push(`${caidas.length} fuentes sin responder: ${esc(caidas.join(', '))}.`);
 }
 if (vacias.length) avisos.push(`Sin nada reseñable en: ${esc(vacias.join(', '))}.`);
-if (sinOportunidades) avisos.push('Sin candidatos en concurso con encaje esta semana.');
 
 const html = `<!doctype html>
 <html lang="es"><head><meta charset="utf-8">

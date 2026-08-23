@@ -22,7 +22,7 @@ const objetivos = [
   ...cfg.fuentes.map((f) => ({ ...f, tipo: 'directo' })),
   ...(soloDirectos
     ? []
-    : [...cfg.google_news, ...cfg.google_news_viernes].map((g) => ({
+    : cfg.google_news.map((g) => ({
         nombre: `Google News · ${g.q.slice(0, 34)}`,
         categoria: g.categoria,
         tipo: 'google',

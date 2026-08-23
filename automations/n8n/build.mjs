@@ -18,11 +18,7 @@ const fuentes = JSON.parse(leer('fuentes.json'));
 const codigoFuentes = leer('src/fuentes.js').replace(
   /\/\/ __FUENTES_INICIO__[\s\S]*?\/\/ __FUENTES_FIN__/,
   '// __FUENTES_INICIO__  (generado por build.mjs — no editar aquí)\nconst CONFIG = ' +
-    JSON.stringify(
-      { fuentes: fuentes.fuentes, google_news: fuentes.google_news, google_news_viernes: fuentes.google_news_viernes },
-      null,
-      2,
-    ) +
+    JSON.stringify({ fuentes: fuentes.fuentes, google_news: fuentes.google_news }, null, 2) +
     ';\n// __FUENTES_FIN__',
 );
 
@@ -153,11 +149,7 @@ const brief = {
         '## Brief diario — Cold Culture',
         '',
         'Sale cada mañana a las **07:00 (Europe/Madrid)** con moda/negocio, suministro y política,',
-        'IA y streetwear. Mínimo 3 noticias por sección.',
-        '',
-        'Los **viernes** añade una sección más, la primera: empresas en concurso de acreedores o',
-        'venta de unidad productiva con encaje en moda. Esas 9 búsquedas solo se descargan los',
-        'viernes; lo decide el nodo *Fuentes* mirando el día de la semana.',
+        'IA y streetwear.',
         '',
         '### Antes de activarlo',
         '1. **Credencial `Header Auth`** para el nodo *Redactar brief*: nombre `x-api-key`, valor tu API key de Anthropic.',

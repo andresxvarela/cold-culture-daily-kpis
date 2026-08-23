@@ -16,20 +16,13 @@ const googleNews = (q, idioma) => {
   return `https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:2d`)}&${loc}`;
 };
 
-// Los viernes se añade el rastreo de concursos de acreedores. El resto de días
-// esas búsquedas no se descargan: la sección no existe y no gasta peticiones.
-const esViernes =
-  new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'Europe/Madrid' }).format(new Date()) === 'Fri';
-
 const items = [];
 
 for (const f of CONFIG.fuentes) {
   items.push({ json: { nombre: f.nombre, categoria: f.categoria, peso: f.peso, url: f.url, tipo: 'directo' } });
 }
 
-const busquedas = [...CONFIG.google_news, ...(esViernes ? CONFIG.google_news_viernes : [])];
-
-for (const g of busquedas) {
+for (const g of CONFIG.google_news) {
   items.push({
     json: {
       nombre: `Google News · ${g.q.slice(0, 40)}`,

@@ -36,8 +36,9 @@ por debajo de €70, **parar y volver al doc 01**. No se sigue.
 | 2.3 | Línea de producto drop 1: **6–10 SKUs máximo** | Brand lead + producto | Tech packs |
 | 2.4 | Pedido de muestras a talleres actuales | Producto | Muestras en camino |
 | 2.5 | Alta de expansion store en Shopify Plus + clonado de tema | Técnico | Store en desarrollo |
-| 2.6 | Alta de cuentas: Klaviyo, Meta Business, TikTok Ads, Google Ads, Triple Whale | Técnico | Credenciales en el gestor de secretos |
-| 2.7 | Dominio de envío de email + DNS (SPF/DKIM/DMARC) y arranque del warm-up | Técnico | Warm-up iniciado — **tarda 4 semanas, por eso va aquí y no al final** |
+| 2.6 | Aplicar el color de marca (paleta de 2.2) como tokens del tema del storefront | Diseño + Técnico | Store con identidad visual propia, no genérica del template |
+| 2.7 | Alta de cuentas: Klaviyo, Meta Business, TikTok Ads, Google Ads, Triple Whale | Técnico | Credenciales en el gestor de secretos |
+| 2.8 | Dominio de envío de email + DNS (SPF/DKIM/DMARC) y arranque del warm-up | Técnico | Warm-up iniciado — **tarda 4 semanas, por eso va aquí y no al final** |
 
 **Regla de surtido para el drop 1:** 6–10 SKUs. Es contraintuitivo pero un catálogo corto
 vende más en un lanzamiento: concentra el presupuesto de contenido, simplifica la
